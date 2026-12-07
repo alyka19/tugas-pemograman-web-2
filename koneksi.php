@@ -1,20 +1,26 @@
 <?php
 $host = "localhost";
 $user = "root";
-$password = "";
-$database = "db_minimarket";
+$pass = "";
+$db   = "db_penggajian";
 
-try {
-    $koneksi = new PDO(
-        "mysql:host=$host;dbname=$database;charset=utf8mb4",
-        $user,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+    die("Koneksi database gagal");
+}
+
+$conn->set_charset("utf8mb4");
+
+function rupiah($angka) {
+    return "Rp " . number_format($angka, 0, ',', '.');
+}
+
+function e($text) {
+    return htmlspecialchars(
+        (string)$text,
+        ENT_QUOTES,
+        'UTF-8'
     );
-} catch (PDOException $e) {
-    die("Koneksi database gagal.");
 }
 ?>
